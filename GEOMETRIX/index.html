@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#320374">
     <title>Kai</title>
     <link rel="stylesheet" href="/normalize.css">
@@ -19,6 +19,34 @@
     <script src="/GameBoyCore.js"></script>
     <script src="/GameBoyIO.js"></script>
     <script src="/ads-sdk.v4.min.js"></script>
+    <script>
+      (function() {
+        function fitQQVGA() {
+          var viewportWidth = document.documentElement.clientWidth;
+          var viewportHeight = document.documentElement.clientHeight;
+          var landscape = viewportWidth > viewportHeight;
+          var layoutWidth = landscape ? 320 : 240;
+          var layoutHeight = landscape ? 240 : 320;
+          var scale = Math.min(viewportWidth / layoutWidth, viewportHeight / layoutHeight);
+
+          document.documentElement.style.setProperty('--kai-app-height', layoutHeight + 'px');
+          document.documentElement.style.setProperty('--kai-error-padding-top', layoutHeight * 0.35 + 'px');
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.width = layoutWidth + 'px';
+          document.body.style.height = layoutHeight + 'px';
+          document.body.style.overflow = 'hidden';
+          document.body.style.transformOrigin = 'top left';
+          document.body.style.transform = 'scale(' + scale + ')';
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fitQQVGA);
+        } else {
+          fitQQVGA();
+        }
+        window.addEventListener('resize', fitQQVGA);
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
