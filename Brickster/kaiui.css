@@ -161,42 +161,42 @@ h1, h2, h3, h4, h5, ul, p {
 }
 
 .kui-router-h-hdr {
-  height: calc(100vh - 28px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 28px) !important;
   overflow-y: hidden;
 }
 
 .kui-router-h-sk {
-  height: calc(100vh - 30px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 30px) !important;
   overflow-y: hidden;
 }
 
 .kui-router-h-hdr-sk {
-  height: calc(100vh - 58px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 58px) !important;
   overflow-y: hidden;
 }
 
 .kui-tab-h-28 {
-  height: calc(100vh - 28px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 28px) !important;
   overflow-y: hidden;
 }
 
 .kui-tab-h-30 {
-  height: calc(100vh - 30px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 30px) !important;
   overflow-y: hidden;
 }
 
 .kui-tab-h-58 {
-  height: calc(100vh - 58px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 58px) !important;
   overflow-y: hidden;
 }
 
 .kui-tab-h-60 {
-  height: calc(100vh - 60px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 60px) !important;
   overflow-y: hidden;
 }
 
 .kui-tab-h-88 {
-  height: calc(100vh - 88px) !important;
+  height: calc(var(--kai-app-height, 100vh) - 88px) !important;
   overflow-y: hidden;
 }
 
@@ -882,7 +882,7 @@ button.kui-btn:focus {
 
 .kai-404 {
   text-align: center;
-  padding-top: calc(0.35 * 100vh);
+  padding-top: var(--kai-error-padding-top, 35vh);
 }
 
 .kui-row-center {
